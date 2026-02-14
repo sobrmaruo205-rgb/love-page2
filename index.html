@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>نور ❤️</title>
+<style>
+body{
+  margin:0;
+  padding:0;
+  background: linear-gradient(to bottom, #ffc0cb, #ff69b4);
+  font-family: 'Arial', sans-serif;
+  color:white;
+  overflow-x:hidden;
+  position:relative;
+}
+
+h1{
+  font-size:70px;
+  text-align:center;
+  margin-top:50px;
+  text-shadow:0 0 20px white,0 0 40px #ff1493;
+}
+
+p{
+  font-size:26px;
+  max-width:900px;
+  margin:auto;
+  line-height:1.8;
+  padding:20px 0;
+  text-align:center;
+}
+
+#counter{
+  font-size:28px;
+  text-align:center;
+  margin:40px 0;
+  font-weight:bold;
+}
+
+.heart, .star{
+  position:fixed;
+  z-index:10;
+  user-select:none;
+  pointer-events:none;
+}
+
+.heart{ color:red; font-size:20px; animation:floatHeart 5s linear infinite; }
+.star{ color:yellow; font-size:15px; animation:floatStar 7s linear infinite; }
+
+@keyframes floatHeart{
+  0%{transform:translateY(100vh) rotate(0deg);}
+  100%{transform:translateY(-10vh) rotate(360deg);}
+}
+@keyframes floatStar{
+  0%{transform:translateY(100vh) rotate(0deg);}
+  100%{transform:translateY(-10vh) rotate(360deg);}
+}
+button{
+  padding:10px 20px;
+  font-size:18px;
+  border:none;
+  border-radius:10px;
+  background:#ff1493;
+  color:white;
+  cursor:pointer;
+  margin-top:30px;
+}
+button:hover{
+  background:#ff69b4;
+}
+</style>
+</head>
+<body>
+
+<h1>نور ✨</h1>
+<div id="counter"></div>
+
+<p>
+نور، من أول يوم عرفتك… وقلبي عمره ما حس بالحب ده قبل كده.  
+كل ثانية معاكِ كانت حلم، وكل لحظة بينا تاريخ.  
+أنتِ مش بس نصفي التاني، أنتِ كل حياتي، كل حلمي، وكل فرحتي 💖
+</p>
+
+<p>
+حتى الشمس لما تطلع تفكرني بيك، والنجوم في السماء بتضحكلي لأننا مع بعض.  
+الورد كله بيغار من جمالك، وكل قلبي بيهتف “أنا بحبك!” 🌸
+</p>
+
+<p>
+3 سنين عدوا؟ كأنها 3 دقائق لما أنا معاكي.  
+مهما الدنيا اتغيرت، حبي ليكي مش هيتغير أبدًا ❤️
+</p>
+
+<!-- عدّاد الحب -->
+<script>
+var startDate = new Date("2023-02-14T00:00:00");
+function updateCounter(){
+  var now = new Date();
+  var diff = now - startDate;
+  var seconds = Math.floor(diff/1000);
+  var minutes = Math.floor(seconds/60);
+  var hours = Math.floor(minutes/60);
+  var days = Math.floor(hours/24);
+  var months = Math.floor(days/30);
+  var years = Math.floor(months/12);
+
+  document.getElementById("counter").innerHTML =
+  "عدّاد حبنا: " + years + " سنة 💖 " +
+  (months%12) + " شهر 💕 " +
+  (days%30) + " يوم 🌸 " +
+  (hours%24) + " ساعة ⏳ ";
+}
+setInterval(updateCounter,1000);
+
+// إنشاء القلوب والنجوم
+function createHeart(){
+  var heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=Math.random()*20+15+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+}
+function createStar(){
+  var star=document.createElement("div");
+  star.className="star";
+  star.innerHTML="★";
+  star.style.left=Math.random()*100+"vw";
+  star.style.fontSize=Math.random()*15+10+"px";
+  document.body.appendChild(star);
+  setTimeout(()=>star.remove(),7000);
+}
+setInterval(createHeart,500);
+setInterval(createStar,700);
+</script>
+
+<!-- زر تشغيل الأغنية -->
+<div style="text-align:center; margin:50px 0;">
+<button onclick="document.getElementById('song').play()">تشغيل الأغنية 🎵</button>
+<button onclick="document.getElementById('song').pause()">إيقاف الأغنية ⏸</button>
+</div>
+
+<audio id="song" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
